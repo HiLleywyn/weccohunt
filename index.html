@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wecco Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Wecco Hunt play field"></canvas>
+
+<div id="hud-buttons" class="hud-buttons hidden">
+  <button id="btn-reload" class="icon-btn hidden" type="button" title="Reload (R / right-click)" aria-label="Reload">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="btn-mute" class="icon-btn" type="button" title="Sound (M)" aria-label="Toggle sound">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="slash" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <button id="btn-pause" class="icon-btn" type="button" title="Pause (P / Esc)" aria-label="Pause">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<section id="menu" class="overlay">
+  <div class="card">
+    <h1 class="logo"><span class="l1">Wecco</span><span class="l2">Hunt</span></h1>
+    <p class="tag">The ducks are back. Bring your aim.</p>
+    <div class="modes">
+      <button class="mode" type="button" data-mode="classic">
+        <span class="mode-name">Classic</span>
+        <span class="mode-desc">Waves of ducks, a few shells per flight. Hit the quota to reach the next wave.</span>
+        <span class="mode-best">Best <b id="best-classic">0</b></span>
+      </button>
+      <button class="mode" type="button" data-mode="attack">
+        <span class="mode-name">Time Attack</span>
+        <span class="mode-desc">60 seconds, six-round magazine. Golden ducks add time. Chain hits for combos.</span>
+        <span class="mode-best">Best <b id="best-attack">0</b></span>
+      </button>
+    </div>
+    <ul class="howto">
+      <li><kbd>Click</kbd> / tap to shoot</li>
+      <li><kbd>R</kbd> or right-click to reload</li>
+      <li><kbd>P</kbd> pause · <kbd>M</kbd> sound</li>
+    </ul>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<section id="pause" class="overlay hidden">
+  <div class="card small">
+    <h2>Paused</h2>
+    <div class="row">
+      <button class="btn primary" type="button" id="btn-resume">Resume</button>
+      <button class="btn" type="button" id="btn-quit">Quit to menu</button>
+    </div>
+  </div>
+</section>
+
+<section id="gameover" class="overlay hidden">
+  <div class="card small">
+    <h2 id="go-title">Game over</h2>
+    <p class="go-sub" id="go-sub"></p>
+    <div class="final">
+      <span class="final-label">Score</span>
+      <span class="final-score" id="go-score">0</span>
+      <span class="newbest hidden" id="go-newbest">New best!</span>
+    </div>
+    <dl class="stats" id="go-stats"></dl>
+    <div class="row">
+      <button class="btn primary" type="button" id="btn-again">Play again</button>
+      <button class="btn" type="button" id="btn-menu">Menu</button>
+    </div>
+  </div>
+</section>
+
+<p class="rotate-hint" role="note">Turn your phone sideways for a bigger view</p>
+
+<script src="game.js"></script>
+</body>
+</html>
